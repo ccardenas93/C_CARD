@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f8" />
+    <meta
+      name="description"
+      content="Carlos Cardenas - environmental engineer, MSc in water resources, MSc in Big Data and AI."
+    />
+    <title>Carlos Cardenas</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #111318;
+        --muted: #626873;
+        --line: rgba(17, 19, 24, 0.12);
+        --soft: rgba(255, 255, 255, 0.72);
+        --glass: rgba(255, 255, 255, 0.58);
+        --blue: #007aff;
+        --green: #19c37d;
+        --amber: #ffb020;
+        --coral: #ff5a6e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        overflow-x: hidden;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "SF Pro Display", "Segoe UI", sans-serif;
+        background: #f6f7f8;
+        color: var(--ink);
+        letter-spacing: 0;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      #led-scene {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: clamp(24px, 5vw, 56px);
+      }
+
+      .contact-shell {
+        width: min(100%, 520px);
+        padding: clamp(22px, 4vw, 34px);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--glass);
+        backdrop-filter: blur(26px) saturate(1.35);
+        box-shadow:
+          0 24px 70px rgba(17, 19, 24, 0.13),
+          inset 0 1px 0 rgba(255, 255, 255, 0.76);
+      }
+
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .identity {
+        min-width: 0;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 650;
+        text-transform: uppercase;
+      }
+
+      .status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 18px rgba(25, 195, 125, 0.9);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.7rem, 11vw, 6.3rem);
+        line-height: 0.88;
+        font-weight: 720;
+        letter-spacing: 0;
+      }
+
+      .surname {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1.1px rgba(17, 19, 24, 0.78);
+      }
+
+      .led-button {
+        flex: 0 0 auto;
+        width: 58px;
+        height: 58px;
+        border: 1px solid rgba(17, 19, 24, 0.16);
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+        background:
+          radial-gradient(circle at 42% 35%, #ffffff 0 16%, #dfe3e8 42%, #9da5af 100%);
+        box-shadow:
+          0 12px 28px rgba(17, 19, 24, 0.18),
+          inset 0 2px 8px rgba(255, 255, 255, 0.9),
+          inset 0 -8px 16px rgba(17, 19, 24, 0.16),
+          0 0 34px rgba(0, 122, 255, 0.3);
+      }
+
+      .led-button::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: inherit;
+        background: var(--blue);
+        box-shadow:
+          0 0 16px rgba(0, 122, 255, 0.95),
+          0 0 44px rgba(0, 122, 255, 0.62);
+      }
+
+      .led-button:active {
+        transform: translateY(1px) scale(0.98);
+      }
+
+      .led-button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid rgba(0, 122, 255, 0.28);
+        outline-offset: 3px;
+      }
+
+      .credentials {
+        display: grid;
+        gap: 12px;
+        margin: 28px 0;
+      }
+
+      .credential {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 40px;
+        color: #292d34;
+        font-size: clamp(0.98rem, 2.6vw, 1.08rem);
+        line-height: 1.35;
+      }
+
+      .mark {
+        flex: 0 0 auto;
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background: var(--blue);
+        box-shadow: 0 0 18px rgba(0, 122, 255, 0.72);
+      }
+
+      .credential:nth-child(2) .mark {
+        background: var(--green);
+        box-shadow: 0 0 18px rgba(25, 195, 125, 0.7);
+      }
+
+      .credential:nth-child(3) .mark {
+        background: var(--amber);
+        box-shadow: 0 0 18px rgba(255, 176, 32, 0.7);
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .action {
+        min-height: 58px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.55);
+        font-size: 1rem;
+        font-weight: 650;
+        text-decoration: none;
+        transition:
+          transform 180ms ease,
+          background 180ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .action:hover {
+        transform: translateY(-1px);
+        border-color: rgba(0, 122, 255, 0.32);
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: 0 14px 34px rgba(17, 19, 24, 0.1);
+      }
+
+      .action.primary {
+        color: #ffffff;
+        border-color: rgba(25, 195, 125, 0.85);
+        background: #111318;
+      }
+
+      .action.primary:hover {
+        background: #19c37d;
+      }
+
+      .action.secondary {
+        border-color: rgba(0, 122, 255, 0.26);
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .glyph {
+        width: 18px;
+        text-align: center;
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+
+      .signature {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .micro-contact {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 560px) {
+        html,
+        body {
+          min-height: 100svh;
+        }
+
+        .page {
+          min-height: 100svh;
+          place-items: end center;
+          padding: 14px;
+        }
+
+        .contact-shell {
+          padding: 18px;
+          width: 100%;
+        }
+
+        .topline {
+          align-items: flex-start;
+        }
+
+        .led-button {
+          width: 50px;
+          height: 50px;
+        }
+
+        .credentials {
+          gap: 8px;
+          margin: 20px 0;
+        }
+
+        .credential {
+          min-height: 32px;
+          font-size: 0.95rem;
+        }
+
+        .action {
+          min-height: 62px;
+          font-size: 1.06rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="led-scene" aria-hidden="true"></canvas>
+
+    <main class="page">
+      <section class="contact-shell" aria-label="Contact card for Carlos Cardenas">
+        <div class="topline">
+          <div class="identity">
+            <div class="status">available for focused work</div>
+            <h1>
+              Carlos
+              <span class="surname">Cardenas</span>
+            </h1>
+          </div>
+          <button class="led-button" type="button" aria-label="Change LED glow"></button>
+        </div>
+
+        <div class="credentials" aria-label="Professional profile">
+          <div class="credential"><span class="mark"></span><span>Ingeniero Ambiental</span></div>
+          <div class="credential"><span class="mark"></span><span>MSc Recursos Hidricos</span></div>
+          <div class="credential"><span class="mark"></span><span>MSc Big Data e IA</span></div>
+        </div>
+
+        <nav class="actions" aria-label="Contact actions">
+          <a
+            class="action primary"
+            href="https://wa.me/93998233971?text=Hola%20Carlos%2C%20vi%20tu%20tarjeta%20de%20contacto."
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="glyph">w</span>
+            Escribir por WhatsApp
+          </a>
+          <a class="action secondary" href="mailto:ccardenasf93@gmail.com?subject=Contacto%20desde%20tu%20tarjeta">
+            <span class="glyph">@</span>
+            Enviar email
+          </a>
+          <a class="action" href="tel:+93998233971">
+            <span class="glyph">+</span>
+            Llamar
+          </a>
+          <a class="action" id="vcard-link" href="#">
+            <span class="glyph">+</span>
+            Guardar contacto
+          </a>
+        </nav>
+
+        <p class="signature">
+          Clean systems thinking for water, environment, data, and intelligent infrastructure.
+        </p>
+        <div class="micro-contact" aria-label="Contact details">
+          <span>ccardenasf93@gmail.com</span>
+          <span>+93998233971</span>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import * as THREE from "https://unpkg.com/three@0.164.1/build/three.module.js";
+
+      const canvas = document.querySelector("#led-scene");
+      const ledButton = document.querySelector(".led-button");
+      const vcardLink = document.querySelector("#vcard-link");
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+      });
+
+      const palette = [
+        { main: "#007aff", accent: "#19c37d" },
+        { main: "#ff5a6e", accent: "#ffb020" },
+        { main: "#19c37d", accent: "#7c5cff" },
+        { main: "#ffb020", accent: "#007aff" },
+      ];
+
+      let paletteIndex = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      camera.position.set(0, 0, 10);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 1.9);
+      scene.add(ambient);
+
+      const keyLight = new THREE.PointLight(0xffffff, 1.6, 28);
+      keyLight.position.set(-3, 4, 7);
+      scene.add(keyLight);
+
+      const glowLight = new THREE.PointLight(palette[0].main, 5.2, 20);
+      glowLight.position.set(2.5, -1.2, 4);
+      scene.add(glowLight);
+
+      const ringMaterials = [];
+      const dotMaterials = [];
+      const lineMaterial = new THREE.LineBasicMaterial({
+        color: 0xd7dce2,
+        transparent: true,
+        opacity: 0.28,
+      });
+
+      const createRing = (radius, tube, color, opacity) => {
+        const geometry = new THREE.TorusGeometry(radius, tube, 20, 160);
+        const material = new THREE.MeshPhysicalMaterial({
+          color,
+          roughness: 0.28,
+          metalness: 0.05,
+          transmission: 0.18,
+          transparent: true,
+          opacity,
+          emissive: color,
+          emissiveIntensity: 0.28,
+        });
+        ringMaterials.push(material);
+        const mesh = new THREE.Mesh(geometry, material);
+        group.add(mesh);
+        return mesh;
+      };
+
+      const rings = [
+        createRing(2.55, 0.025, palette[0].main, 0.72),
+        createRing(3.15, 0.018, palette[0].accent, 0.46),
+        createRing(3.72, 0.012, "#ffffff", 0.62),
+      ];
+
+      rings[0].rotation.x = Math.PI / 2.3;
+      rings[1].rotation.y = Math.PI / 2.7;
+      rings[2].rotation.x = Math.PI / 2.05;
+      rings[2].rotation.y = Math.PI / 3.6;
+
+      const dotGeometry = new THREE.SphereGeometry(0.048, 18, 18);
+      const dots = [];
+      const lines = [];
+
+      for (let i = 0; i < 96; i += 1) {
+        const angle = i * 0.43;
+        const radius = 1.45 + Math.sin(i * 0.31) * 0.52 + (i % 9) * 0.05;
+        const z = Math.cos(i * 0.23) * 1.2;
+        const color = i % 4 === 0 ? palette[0].main : i % 5 === 0 ? palette[0].accent : "#ffffff";
+        const material = new THREE.MeshBasicMaterial({
+          color,
+          transparent: true,
+          opacity: i % 3 === 0 ? 0.95 : 0.58,
+        });
+        dotMaterials.push(material);
+        const dot = new THREE.Mesh(dotGeometry, material);
+        dot.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, z);
+        dot.userData = { angle, radius, speed: 0.12 + (i % 7) * 0.01, z };
+        dots.push(dot);
+        group.add(dot);
+
+        if (i % 3 === 0) {
+          const points = [
+            new THREE.Vector3(dot.position.x, dot.position.y, dot.position.z),
+            new THREE.Vector3(dot.position.x * 0.55, dot.position.y * 0.55, dot.position.z * 0.25),
+          ];
+          const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), lineMaterial);
+          line.userData = { dot };
+          lines.push(line);
+          group.add(line);
+        }
+      }
+
+      const core = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 42, 42),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xffffff,
+          roughness: 0.18,
+          metalness: 0,
+          transparent: true,
+          opacity: 0.86,
+          emissive: palette[0].main,
+          emissiveIntensity: 0.38,
+        })
+      );
+      group.add(core);
+      ringMaterials.push(core.material);
+
+      const updatePalette = () => {
+        const active = palette[paletteIndex];
+        const main = new THREE.Color(active.main);
+        const accent = new THREE.Color(active.accent);
+
+        glowLight.color = main;
+        ringMaterials[0].color = main;
+        ringMaterials[0].emissive = main;
+        ringMaterials[1].color = accent;
+        ringMaterials[1].emissive = accent;
+        core.material.emissive = main;
+
+        dotMaterials.forEach((material, index) => {
+          if (index % 4 === 0) material.color = main;
+          else if (index % 5 === 0) material.color = accent;
+          else material.color.set("#ffffff");
+        });
+
+        document.documentElement.style.setProperty("--blue", active.main);
+        document.documentElement.style.setProperty("--green", active.accent);
+      };
+
+      ledButton.addEventListener("click", () => {
+        paletteIndex = (paletteIndex + 1) % palette.length;
+        updatePalette();
+      });
+
+      window.addEventListener("pointermove", (event) => {
+        pointerX = (event.clientX / window.innerWidth - 0.5) * 0.36;
+        pointerY = (event.clientY / window.innerHeight - 0.5) * 0.24;
+      });
+
+      const resize = () => {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.position.z = width < 640 ? 12 : 10;
+        group.scale.setScalar(width < 640 ? 0.78 : 1);
+        group.position.set(width < 640 ? 0 : 2.2, width < 640 ? 1.5 : 0, 0);
+        camera.updateProjectionMatrix();
+      };
+
+      window.addEventListener("resize", resize);
+      resize();
+
+      const animate = (time) => {
+        const t = time * 0.001;
+        group.rotation.y += (pointerX - group.rotation.y) * 0.025;
+        group.rotation.x += (-pointerY - group.rotation.x) * 0.025;
+
+        rings[0].rotation.z = t * 0.28;
+        rings[1].rotation.x = Math.PI / 2.7 + t * 0.18;
+        rings[2].rotation.y = Math.PI / 3.6 - t * 0.12;
+
+        dots.forEach((dot, index) => {
+          const speedTime = t * dot.userData.speed;
+          const angle = dot.userData.angle + speedTime;
+          const pulse = 1 + Math.sin(t * 2.2 + index) * 0.07;
+          dot.position.x = Math.cos(angle) * dot.userData.radius * pulse;
+          dot.position.y = Math.sin(angle) * dot.userData.radius * pulse;
+          dot.position.z = dot.userData.z + Math.sin(t + index * 0.2) * 0.18;
+          dot.material.opacity = 0.48 + Math.abs(Math.sin(t * 1.7 + index)) * 0.45;
+        });
+
+        lines.forEach((line) => {
+          const dot = line.userData.dot;
+          const positions = line.geometry.attributes.position;
+          positions.setXYZ(0, dot.position.x, dot.position.y, dot.position.z);
+          positions.setXYZ(1, dot.position.x * 0.55, dot.position.y * 0.55, dot.position.z * 0.25);
+          positions.needsUpdate = true;
+        });
+
+        core.scale.setScalar(1 + Math.sin(t * 2.4) * 0.035);
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      };
+
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Cardenas;Carlos;;;",
+        "FN:Carlos Cardenas",
+        "TITLE:Ingeniero Ambiental, MSc Recursos Hidricos, MSc Big Data e IA",
+        "EMAIL;TYPE=INTERNET:ccardenasf93@gmail.com",
+        "TEL;TYPE=CELL:+93998233971",
+        "END:VCARD",
+      ].join("\n");
+
+      vcardLink.href = URL.createObjectURL(new Blob([vcard], { type: "text/vcard" }));
+      vcardLink.download = "carlos-cardenas.vcf";
+
+      requestAnimationFrame(animate);
+    </script>
+  </body>
+</html>

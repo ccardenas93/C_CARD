@@ -6,21 +6,25 @@
     <meta name="theme-color" content="#f6f7f8" />
     <meta
       name="description"
-      content="Carlos Cardenas - environmental engineer, MSc in water resources, MSc in Big Data and AI."
+      content="Carlos Cardenas - Python, analista de datos, ingenieria ambiental, hidrologia, GIS, observacion de la Tierra y cambio climatico."
     />
     <title>Carlos Cardenas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        color-scheme: light;
-        --ink: #111318;
-        --muted: #626873;
-        --line: rgba(17, 19, 24, 0.12);
-        --soft: rgba(255, 255, 255, 0.72);
-        --glass: rgba(255, 255, 255, 0.58);
-        --blue: #007aff;
-        --green: #19c37d;
-        --amber: #ffb020;
-        --coral: #ff5a6e;
+        color-scheme: dark;
+        --ink: #f7f7f2;
+        --muted: rgba(247, 247, 242, 0.64);
+        --quiet: rgba(247, 247, 242, 0.42);
+        --line: rgba(255, 255, 255, 0.13);
+        --cyan: #77f7ff;
+        --green: #40f0a0;
+        --gold: #d8c27b;
       }
 
       * {
@@ -34,9 +38,8 @@
         margin: 0;
         overflow-x: hidden;
         font-family:
-          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-          "SF Pro Display", "Segoe UI", sans-serif;
-        background: #f6f7f8;
+          "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: #070809;
         color: var(--ink);
         letter-spacing: 0;
       }
@@ -45,175 +48,298 @@
         min-height: 100vh;
       }
 
-      #led-scene {
+      #led-scene,
+      .ascii-field {
         position: fixed;
         inset: 0;
         width: 100%;
         height: 100%;
+      }
+
+      #led-scene {
         z-index: 0;
+      }
+
+      .ascii-field {
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(42, 1fr);
+        grid-auto-rows: 1fr;
+        pointer-events: none;
+        overflow: hidden;
+        padding: 10px;
+        color: rgba(255, 255, 255, 0.12);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: clamp(6px, 1.5vw, 9px);
+        line-height: 1;
+        text-align: center;
+        mix-blend-mode: screen;
+      }
+
+      .ascii-field span {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        opacity: var(--o);
+        transform: scale(var(--s));
+        animation: starPulse var(--d) ease-in-out var(--delay) infinite;
+      }
+
+      @keyframes starPulse {
+        0%,
+        100% {
+          opacity: calc(var(--o) * 0.42);
+          transform: translateY(0) scale(var(--s));
+        }
+
+        50% {
+          opacity: calc(var(--o) + 0.18);
+          transform: translateY(-1px) scale(calc(var(--s) + 0.2));
+        }
       }
 
       .page {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         min-height: 100vh;
         display: grid;
         place-items: center;
-        padding: clamp(24px, 5vw, 56px);
+        padding: clamp(22px, 5vw, 58px);
       }
 
       .contact-shell {
-        width: min(100%, 520px);
-        padding: clamp(22px, 4vw, 34px);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--glass);
-        backdrop-filter: blur(26px) saturate(1.35);
+        position: relative;
+        width: min(100%, 440px);
+        height: min(650px, calc(100svh - 44px));
+        min-height: 530px;
+        perspective: 1300px;
+      }
+
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 760ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .contact-shell.is-flipped .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(20px, 4vw, 28px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 18px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.015) 32%),
+          radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.18), transparent 28%),
+          radial-gradient(circle at 85% 86%, rgba(119, 247, 255, 0.13), transparent 26%),
+          linear-gradient(160deg, #111316 0%, #08090b 52%, #161719 100%);
         box-shadow:
-          0 24px 70px rgba(17, 19, 24, 0.13),
-          inset 0 1px 0 rgba(255, 255, 255, 0.76);
+          0 0 0 1px rgba(255, 255, 255, 0.035) inset,
+          0 1px 0 rgba(255, 255, 255, 0.32) inset,
+          0 -1px 0 rgba(119, 247, 255, 0.12) inset,
+          0 30px 110px rgba(0, 0, 0, 0.76),
+          0 0 46px rgba(119, 247, 255, 0.28),
+          0 0 86px rgba(64, 240, 160, 0.14);
+        overflow: hidden;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transform: translateZ(0);
+      }
+
+      .card-face.back {
+        transform: rotateY(180deg);
+      }
+
+      .card-face::before,
+      .card-face::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .card-face::before {
+        inset: 0;
+        border-radius: inherit;
+        background:
+          linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.085), transparent),
+          repeating-linear-gradient(
+            100deg,
+            rgba(255, 255, 255, 0.035) 0 1px,
+            transparent 1px 13px
+          );
+        opacity: 0.38;
+        mix-blend-mode: screen;
+      }
+
+      .card-face::after {
+        inset: auto 18px 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--cyan), var(--green), transparent);
+        filter: blur(1px);
+        opacity: 0.86;
+      }
+
+      .card-content,
+      .card-actions {
+        position: relative;
+        z-index: 1;
       }
 
       .topline {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 18px;
-        padding-bottom: 22px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .identity {
-        min-width: 0;
+        gap: 22px;
       }
 
       .status {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-bottom: 16px;
-        color: var(--muted);
-        font-size: 0.78rem;
-        font-weight: 650;
+        margin-bottom: 18px;
+        color: var(--quiet);
+        font-size: 0.68rem;
+        font-weight: 700;
         text-transform: uppercase;
       }
 
       .status::before {
         content: "";
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
         border-radius: 999px;
         background: var(--green);
-        box-shadow: 0 0 18px rgba(25, 195, 125, 0.9);
+        box-shadow: 0 0 22px rgba(64, 240, 160, 0.92);
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(2.7rem, 11vw, 6.3rem);
-        line-height: 0.88;
-        font-weight: 720;
-        letter-spacing: 0;
+        font-size: clamp(2.35rem, 9vw, 4.25rem);
+        line-height: 0.9;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700;
       }
 
       .surname {
         display: block;
-        color: transparent;
-        -webkit-text-stroke: 1.1px rgba(17, 19, 24, 0.78);
+        color: rgba(247, 247, 242, 0.2);
+        -webkit-text-stroke: 1px rgba(247, 247, 242, 0.72);
       }
 
-      .led-button {
-        flex: 0 0 auto;
-        width: 58px;
-        height: 58px;
-        border: 1px solid rgba(17, 19, 24, 0.16);
-        border-radius: 999px;
-        display: grid;
-        place-items: center;
-        padding: 0;
-        cursor: pointer;
-        background:
-          radial-gradient(circle at 42% 35%, #ffffff 0 16%, #dfe3e8 42%, #9da5af 100%);
-        box-shadow:
-          0 12px 28px rgba(17, 19, 24, 0.18),
-          inset 0 2px 8px rgba(255, 255, 255, 0.9),
-          inset 0 -8px 16px rgba(17, 19, 24, 0.16),
-          0 0 34px rgba(0, 122, 255, 0.3);
-      }
-
-      .led-button::before {
-        content: "";
-        width: 18px;
-        height: 18px;
-        border-radius: inherit;
-        background: var(--blue);
-        box-shadow:
-          0 0 16px rgba(0, 122, 255, 0.95),
-          0 0 44px rgba(0, 122, 255, 0.62);
-      }
-
-      .led-button:active {
-        transform: translateY(1px) scale(0.98);
-      }
-
-      .led-button:focus-visible,
       a:focus-visible {
-        outline: 3px solid rgba(0, 122, 255, 0.28);
+        outline: 3px solid rgba(119, 247, 255, 0.34);
         outline-offset: 3px;
       }
 
       .credentials {
         display: grid;
         gap: 12px;
-        margin: 28px 0;
+        margin: 24px 0 20px;
+      }
+
+      .role-line {
+        margin: 22px 0 0;
+        color: rgba(247, 247, 242, 0.8);
+        font-size: clamp(0.88rem, 2.3vw, 0.98rem);
+        font-weight: 620;
+        line-height: 1.5;
+      }
+
+      .back-title {
+        margin: 0;
+        color: rgba(247, 247, 242, 0.9);
+        font-size: clamp(2rem, 7vw, 3.4rem);
+        line-height: 0.95;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 700;
+      }
+
+      .back-copy {
+        margin: 22px 0;
+        color: rgba(247, 247, 242, 0.68);
+        font-size: 0.98rem;
+        line-height: 1.58;
+      }
+
+      .skill-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .skill-grid li {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 10px 11px;
+        color: rgba(247, 247, 242, 0.76);
+        background: rgba(255, 255, 255, 0.045);
+        font-size: 0.78rem;
+        font-weight: 680;
+        line-height: 1.2;
       }
 
       .credential {
         display: flex;
         align-items: center;
         gap: 12px;
-        min-height: 40px;
-        color: #292d34;
-        font-size: clamp(0.98rem, 2.6vw, 1.08rem);
+        min-height: 34px;
+        color: rgba(247, 247, 242, 0.78);
+        font-size: clamp(0.95rem, 2.4vw, 1.02rem);
         line-height: 1.35;
       }
 
       .mark {
         flex: 0 0 auto;
-        width: 11px;
-        height: 11px;
+        width: 8px;
+        height: 8px;
         border-radius: 999px;
-        background: var(--blue);
-        box-shadow: 0 0 18px rgba(0, 122, 255, 0.72);
+        background: var(--cyan);
+        box-shadow: 0 0 18px rgba(119, 247, 255, 0.86);
       }
 
       .credential:nth-child(2) .mark {
         background: var(--green);
-        box-shadow: 0 0 18px rgba(25, 195, 125, 0.7);
+        box-shadow: 0 0 18px rgba(64, 240, 160, 0.7);
       }
 
       .credential:nth-child(3) .mark {
-        background: var(--amber);
-        box-shadow: 0 0 18px rgba(255, 176, 32, 0.7);
+        background: var(--gold);
+        box-shadow: 0 0 18px rgba(216, 194, 123, 0.68);
       }
 
       .actions {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 11px;
       }
 
       .action {
-        min-height: 58px;
+        min-height: 54px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 9px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        color: var(--ink);
-        background: rgba(255, 255, 255, 0.55);
+        gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 12px;
+        color: rgba(247, 247, 242, 0.92);
+        background: rgba(255, 255, 255, 0.055);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
         font-size: 1rem;
-        font-weight: 650;
+        font-weight: 700;
         text-decoration: none;
         transition:
           transform 180ms ease,
@@ -224,48 +350,56 @@
 
       .action:hover {
         transform: translateY(-1px);
-        border-color: rgba(0, 122, 255, 0.32);
-        background: rgba(255, 255, 255, 0.82);
-        box-shadow: 0 14px 34px rgba(17, 19, 24, 0.1);
+        border-color: rgba(119, 247, 255, 0.34);
+        background: rgba(255, 255, 255, 0.09);
+        box-shadow:
+          0 0 24px rgba(119, 247, 255, 0.13),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
       }
 
       .action.primary {
-        color: #ffffff;
-        border-color: rgba(25, 195, 125, 0.85);
-        background: #111318;
-      }
-
-      .action.primary:hover {
-        background: #19c37d;
+        color: #06100d;
+        border-color: rgba(64, 240, 160, 0.86);
+        background: linear-gradient(135deg, #baffdf, #40f0a0);
+        box-shadow:
+          0 0 28px rgba(64, 240, 160, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.62);
       }
 
       .action.secondary {
-        border-color: rgba(0, 122, 255, 0.26);
-        background: rgba(255, 255, 255, 0.82);
+        border-color: rgba(119, 247, 255, 0.28);
       }
 
       .glyph {
         width: 18px;
         text-align: center;
-        font-size: 1.1rem;
+        font-size: 1.02rem;
         line-height: 1;
       }
 
       .signature {
-        margin-top: 22px;
-        color: var(--muted);
-        font-size: 0.88rem;
-        line-height: 1.55;
+        margin: 0 0 16px;
+        color: var(--quiet);
+        font-size: 0.83rem;
+        line-height: 1.5;
       }
 
       .micro-contact {
         display: grid;
-        gap: 8px;
+        gap: 7px;
         margin-top: 16px;
-        color: var(--muted);
-        font-size: 0.82rem;
+        color: rgba(247, 247, 242, 0.48);
+        font-size: 0.8rem;
         line-height: 1.35;
         overflow-wrap: anywhere;
+      }
+
+      .flip-hint {
+        margin-top: 14px;
+        color: rgba(247, 247, 242, 0.34);
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
       }
 
       @media (max-width: 560px) {
@@ -274,95 +408,183 @@
           min-height: 100svh;
         }
 
+        .ascii-field {
+          grid-template-columns: repeat(30, 1fr);
+          font-size: 6px;
+        }
+
         .page {
           min-height: 100svh;
-          place-items: end center;
-          padding: 14px;
+          place-items: center;
+          padding: 12px;
         }
 
         .contact-shell {
-          padding: 18px;
-          width: 100%;
+          width: min(100%, 390px);
+          height: min(620px, calc(100svh - 24px));
+          min-height: 500px;
+        }
+
+        .card-face {
+          padding: 16px;
+          border-radius: 16px;
         }
 
         .topline {
-          align-items: flex-start;
-        }
-
-        .led-button {
-          width: 50px;
-          height: 50px;
+          gap: 14px;
         }
 
         .credentials {
           gap: 8px;
-          margin: 20px 0;
+          margin: 14px 0 12px;
         }
 
         .credential {
-          min-height: 32px;
-          font-size: 0.95rem;
+          min-height: 26px;
+          font-size: 0.88rem;
         }
 
         .action {
-          min-height: 62px;
-          font-size: 1.06rem;
+          min-height: 54px;
+          font-size: 0.98rem;
+        }
+
+        .role-line {
+          margin-top: 16px;
+          font-size: 0.82rem;
+        }
+
+        .signature {
+          display: none;
+        }
+
+        .micro-contact {
+          margin-top: 12px;
+          font-size: 0.76rem;
+        }
+
+        .back-copy {
+          margin: 16px 0;
+          font-size: 0.86rem;
+        }
+
+        .skill-grid {
+          gap: 7px;
+        }
+
+        .skill-grid li {
+          min-height: 34px;
+          padding: 8px;
+          font-size: 0.7rem;
         }
       }
     </style>
   </head>
   <body>
     <canvas id="led-scene" aria-hidden="true"></canvas>
+    <div class="ascii-field" aria-hidden="true"></div>
 
     <main class="page">
-      <section class="contact-shell" aria-label="Contact card for Carlos Cardenas">
-        <div class="topline">
-          <div class="identity">
-            <div class="status">available for focused work</div>
-            <h1>
-              Carlos
-              <span class="surname">Cardenas</span>
-            </h1>
-          </div>
-          <button class="led-button" type="button" aria-label="Change LED glow"></button>
-        </div>
+      <section class="contact-shell" aria-label="Tarjeta de contacto de Carlos Cardenas">
+        <div class="card-inner">
+          <article class="card-face front">
+            <div class="card-content">
+              <div class="topline">
+                <div class="identity">
+                  <div class="status">disponible para proyectos</div>
+                  <h1>
+                    Carlos
+                    <span class="surname">Cardenas</span>
+                  </h1>
+                </div>
+              </div>
 
-        <div class="credentials" aria-label="Professional profile">
-          <div class="credential"><span class="mark"></span><span>Ingeniero Ambiental</span></div>
-          <div class="credential"><span class="mark"></span><span>MSc Recursos Hidricos</span></div>
-          <div class="credential"><span class="mark"></span><span>MSc Big Data e IA</span></div>
-        </div>
+              <p class="role-line">
+                Python | Analista de Datos | Ingenieria Ambiental | Hidrologia | GIS | Observacion de la Tierra | Cambio Climatico
+              </p>
+            </div>
 
-        <nav class="actions" aria-label="Contact actions">
-          <a
-            class="action primary"
-            href="https://wa.me/93998233971?text=Hola%20Carlos%2C%20vi%20tu%20tarjeta%20de%20contacto."
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="glyph">w</span>
-            Escribir por WhatsApp
-          </a>
-          <a class="action secondary" href="mailto:ccardenasf93@gmail.com?subject=Contacto%20desde%20tu%20tarjeta">
-            <span class="glyph">@</span>
-            Enviar email
-          </a>
-          <a class="action" href="tel:+93998233971">
-            <span class="glyph">+</span>
-            Llamar
-          </a>
-          <a class="action" id="vcard-link" href="#">
-            <span class="glyph">+</span>
-            Guardar contacto
-          </a>
-        </nav>
+            <div class="card-actions">
+              <p class="signature">
+                Sistemas limpios para agua, ambiente, datos e infraestructura inteligente.
+              </p>
 
-        <p class="signature">
-          Clean systems thinking for water, environment, data, and intelligent infrastructure.
-        </p>
-        <div class="micro-contact" aria-label="Contact details">
-          <span>ccardenasf93@gmail.com</span>
-          <span>+93998233971</span>
+              <nav class="actions" aria-label="Acciones de contacto">
+                <a
+                  class="action primary"
+                  href="https://wa.me/593998233971?text=Hola%20Carlos%2C%20vi%20tu%20tarjeta%20de%20contacto."
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span class="glyph">w</span>
+                  Escribir por WhatsApp
+                </a>
+                <a class="action secondary" href="mailto:ccardenasf93@gmail.com?subject=Contacto%20desde%20tu%20tarjeta">
+                  <span class="glyph">@</span>
+                  Enviar email
+                </a>
+                <a class="action" href="tel:+593998233971">
+                  <span class="glyph">+</span>
+                  Llamar
+                </a>
+                <a class="action" id="vcard-link" href="#">
+                  <span class="glyph">+</span>
+                  Guardar contacto
+                </a>
+              </nav>
+
+              <div class="micro-contact" aria-label="Datos de contacto">
+                <span>ccardenasf93@gmail.com</span>
+                <span>+593998233971</span>
+              </div>
+              <div class="flip-hint">clic para girar</div>
+            </div>
+          </article>
+
+          <article class="card-face back">
+            <div class="card-content">
+              <div class="topline">
+                <div>
+                  <div class="status">perfil tecnico</div>
+                  <h2 class="back-title">Agua, datos y territorio</h2>
+                </div>
+              </div>
+
+              <p class="back-copy">
+                Ingeniero ambiental con MSc en Recursos Hidricos y MSc en Big Data e IA.
+                Integro analisis espacial, observacion satelital y modelos de datos para
+                decisiones ambientales y climaticas.
+              </p>
+
+              <ul class="skill-grid" aria-label="Areas de trabajo">
+                <li>Python</li>
+                <li>Analisis de datos</li>
+                <li>Hidrologia</li>
+                <li>GIS</li>
+                <li>Observacion de la Tierra</li>
+                <li>Cambio Climatico</li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <nav class="actions" aria-label="Acciones de contacto del reverso">
+                <a
+                  class="action primary"
+                  href="https://wa.me/593998233971?text=Hola%20Carlos%2C%20vi%20tu%20tarjeta%20de%20contacto."
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span class="glyph">w</span>
+                  WhatsApp
+                </a>
+                <a class="action secondary" href="mailto:ccardenasf93@gmail.com?subject=Contacto%20desde%20tu%20tarjeta">
+                  <span class="glyph">@</span>
+                  Correo
+                </a>
+              </nav>
+              <div class="flip-hint">clic para volver</div>
+            </div>
+          </article>
         </div>
       </section>
     </main>
@@ -371,160 +593,124 @@
       import * as THREE from "https://unpkg.com/three@0.164.1/build/three.module.js";
 
       const canvas = document.querySelector("#led-scene");
-      const ledButton = document.querySelector(".led-button");
+      const asciiField = document.querySelector(".ascii-field");
+      const contactShell = document.querySelector(".contact-shell");
       const vcardLink = document.querySelector("#vcard-link");
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
       const renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
         alpha: true,
       });
 
-      const palette = [
-        { main: "#007aff", accent: "#19c37d" },
-        { main: "#ff5a6e", accent: "#ffb020" },
-        { main: "#19c37d", accent: "#7c5cff" },
-        { main: "#ffb020", accent: "#007aff" },
-      ];
-
-      let paletteIndex = 0;
       let pointerX = 0;
       let pointerY = 0;
 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      camera.position.set(0, 0, 10);
+      camera.position.set(0, 0, 8);
 
-      const group = new THREE.Group();
-      scene.add(group);
-
-      const ambient = new THREE.AmbientLight(0xffffff, 1.9);
-      scene.add(ambient);
-
-      const keyLight = new THREE.PointLight(0xffffff, 1.6, 28);
-      keyLight.position.set(-3, 4, 7);
-      scene.add(keyLight);
-
-      const glowLight = new THREE.PointLight(palette[0].main, 5.2, 20);
-      glowLight.position.set(2.5, -1.2, 4);
-      scene.add(glowLight);
-
-      const ringMaterials = [];
-      const dotMaterials = [];
-      const lineMaterial = new THREE.LineBasicMaterial({
-        color: 0xd7dce2,
-        transparent: true,
-        opacity: 0.28,
-      });
-
-      const createRing = (radius, tube, color, opacity) => {
-        const geometry = new THREE.TorusGeometry(radius, tube, 20, 160);
-        const material = new THREE.MeshPhysicalMaterial({
-          color,
-          roughness: 0.28,
-          metalness: 0.05,
-          transmission: 0.18,
-          transparent: true,
-          opacity,
-          emissive: color,
-          emissiveIntensity: 0.28,
-        });
-        ringMaterials.push(material);
-        const mesh = new THREE.Mesh(geometry, material);
-        group.add(mesh);
-        return mesh;
-      };
-
-      const rings = [
-        createRing(2.55, 0.025, palette[0].main, 0.72),
-        createRing(3.15, 0.018, palette[0].accent, 0.46),
-        createRing(3.72, 0.012, "#ffffff", 0.62),
-      ];
-
-      rings[0].rotation.x = Math.PI / 2.3;
-      rings[1].rotation.y = Math.PI / 2.7;
-      rings[2].rotation.x = Math.PI / 2.05;
-      rings[2].rotation.y = Math.PI / 3.6;
-
-      const dotGeometry = new THREE.SphereGeometry(0.048, 18, 18);
-      const dots = [];
-      const lines = [];
-
-      for (let i = 0; i < 96; i += 1) {
-        const angle = i * 0.43;
-        const radius = 1.45 + Math.sin(i * 0.31) * 0.52 + (i % 9) * 0.05;
-        const z = Math.cos(i * 0.23) * 1.2;
-        const color = i % 4 === 0 ? palette[0].main : i % 5 === 0 ? palette[0].accent : "#ffffff";
-        const material = new THREE.MeshBasicMaterial({
-          color,
-          transparent: true,
-          opacity: i % 3 === 0 ? 0.95 : 0.58,
-        });
-        dotMaterials.push(material);
-        const dot = new THREE.Mesh(dotGeometry, material);
-        dot.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, z);
-        dot.userData = { angle, radius, speed: 0.12 + (i % 7) * 0.01, z };
-        dots.push(dot);
-        group.add(dot);
-
-        if (i % 3 === 0) {
-          const points = [
-            new THREE.Vector3(dot.position.x, dot.position.y, dot.position.z),
-            new THREE.Vector3(dot.position.x * 0.55, dot.position.y * 0.55, dot.position.z * 0.25),
-          ];
-          const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), lineMaterial);
-          line.userData = { dot };
-          lines.push(line);
-          group.add(line);
-        }
+      const chars = "·+*01";
+      const asciiCount = window.matchMedia("(max-width: 560px)").matches ? 300 : 520;
+      for (let i = 0; i < asciiCount; i += 1) {
+        const star = document.createElement("span");
+        star.textContent = chars[i % chars.length];
+        star.style.setProperty("--o", (0.06 + Math.random() * 0.18).toFixed(2));
+        star.style.setProperty("--s", (0.62 + Math.random() * 0.58).toFixed(2));
+        star.style.setProperty("--d", `${3.6 + Math.random() * 5.8}s`);
+        star.style.setProperty("--delay", `${Math.random() * -8}s`);
+        asciiField.appendChild(star);
       }
 
-      const core = new THREE.Mesh(
-        new THREE.SphereGeometry(0.42, 42, 42),
-        new THREE.MeshPhysicalMaterial({
-          color: 0xffffff,
-          roughness: 0.18,
-          metalness: 0,
-          transparent: true,
-          opacity: 0.86,
-          emissive: palette[0].main,
-          emissiveIntensity: 0.38,
-        })
-      );
-      group.add(core);
-      ringMaterials.push(core.material);
+      const stage = new THREE.Group();
+      scene.add(stage);
 
-      const updatePalette = () => {
-        const active = palette[paletteIndex];
-        const main = new THREE.Color(active.main);
-        const accent = new THREE.Color(active.accent);
+      const ambient = new THREE.AmbientLight(0x8e999c, 0.8);
+      scene.add(ambient);
 
-        glowLight.color = main;
-        ringMaterials[0].color = main;
-        ringMaterials[0].emissive = main;
-        ringMaterials[1].color = accent;
-        ringMaterials[1].emissive = accent;
-        core.material.emissive = main;
+      const underLight = new THREE.PointLight(0x77f7ff, 6.8, 16);
+      underLight.position.set(0, -1.35, 1.8);
+      scene.add(underLight);
 
-        dotMaterials.forEach((material, index) => {
-          if (index % 4 === 0) material.color = main;
-          else if (index % 5 === 0) material.color = accent;
-          else material.color.set("#ffffff");
-        });
+      const sideLight = new THREE.PointLight(0x40f0a0, 2.4, 12);
+      sideLight.position.set(1.8, -1.2, 2.4);
+      scene.add(sideLight);
 
-        document.documentElement.style.setProperty("--blue", active.main);
-        document.documentElement.style.setProperty("--green", active.accent);
-      };
+      const glowGeometry = new THREE.PlaneGeometry(5.4, 3.3, 64, 64);
+      const glowMaterial = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: {
+          time: { value: 0 },
+          colorA: { value: new THREE.Color("#77f7ff") },
+          colorB: { value: new THREE.Color("#40f0a0") },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float time;
+          uniform vec3 colorA;
+          uniform vec3 colorB;
+          varying vec2 vUv;
 
-      ledButton.addEventListener("click", () => {
-        paletteIndex = (paletteIndex + 1) % palette.length;
-        updatePalette();
+          void main() {
+            vec2 p = vUv - 0.5;
+            float core = smoothstep(0.58, 0.0, length(vec2(p.x * 0.92, p.y * 1.55)));
+            float ring = smoothstep(0.54, 0.18, abs(length(vec2(p.x * 1.05, p.y * 1.8)) - 0.28));
+            float pulse = 0.72 + sin(time * 1.3) * 0.18;
+            vec3 color = mix(colorA, colorB, vUv.x + sin(time * 0.28) * 0.12);
+            float alpha = (core * 0.38 + ring * 0.18) * pulse;
+            gl_FragColor = vec4(color, alpha);
+          }
+        `,
       });
 
+      const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+      glow.position.set(0, -0.6, -0.6);
+      stage.add(glow);
+
+      const particleGeometry = new THREE.BufferGeometry();
+      const particleCount = 90;
+      const positions = new Float32Array(particleCount * 3);
+      const seeds = [];
+
+      for (let i = 0; i < particleCount; i += 1) {
+        const x = (Math.random() - 0.5) * 5.2;
+        const y = -2.0 + Math.random() * 1.2;
+        const z = -0.2 + Math.random() * 0.5;
+        positions[i * 3] = x;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = z;
+        seeds.push({ x, y, z, speed: 0.25 + Math.random() * 0.55 });
+      }
+
+      particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+      const particleMaterial = new THREE.PointsMaterial({
+        color: 0xcaffff,
+        size: 0.025,
+        transparent: true,
+        opacity: 0.5,
+        blending: THREE.AdditiveBlending,
+      });
+
+      const particles = new THREE.Points(particleGeometry, particleMaterial);
+      stage.add(particles);
+
       window.addEventListener("pointermove", (event) => {
-        pointerX = (event.clientX / window.innerWidth - 0.5) * 0.36;
-        pointerY = (event.clientY / window.innerHeight - 0.5) * 0.24;
+        pointerX = (event.clientX / window.innerWidth - 0.5) * 0.18;
+        pointerY = (event.clientY / window.innerHeight - 0.5) * 0.12;
+      });
+
+      contactShell.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        contactShell.classList.toggle("is-flipped");
       });
 
       const resize = () => {
@@ -532,9 +718,9 @@
         const height = window.innerHeight;
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
-        camera.position.z = width < 640 ? 12 : 10;
-        group.scale.setScalar(width < 640 ? 0.78 : 1);
-        group.position.set(width < 640 ? 0 : 2.2, width < 640 ? 1.5 : 0, 0);
+        camera.position.z = width < 640 ? 8.8 : 8;
+        stage.scale.setScalar(width < 640 ? 0.86 : 1);
+        stage.position.set(0, width < 640 ? -0.25 : -0.2, 0);
         camera.updateProjectionMatrix();
       };
 
@@ -543,32 +729,19 @@
 
       const animate = (time) => {
         const t = time * 0.001;
-        group.rotation.y += (pointerX - group.rotation.y) * 0.025;
-        group.rotation.x += (-pointerY - group.rotation.x) * 0.025;
+        stage.rotation.y += (pointerX - stage.rotation.y) * 0.025;
+        stage.rotation.x += (-pointerY - stage.rotation.x) * 0.025;
+        glowMaterial.uniforms.time.value = t;
+        underLight.intensity = 5.8 + Math.sin(t * 1.4) * 0.8;
+        sideLight.intensity = 2.0 + Math.cos(t * 1.1) * 0.5;
 
-        rings[0].rotation.z = t * 0.28;
-        rings[1].rotation.x = Math.PI / 2.7 + t * 0.18;
-        rings[2].rotation.y = Math.PI / 3.6 - t * 0.12;
-
-        dots.forEach((dot, index) => {
-          const speedTime = t * dot.userData.speed;
-          const angle = dot.userData.angle + speedTime;
-          const pulse = 1 + Math.sin(t * 2.2 + index) * 0.07;
-          dot.position.x = Math.cos(angle) * dot.userData.radius * pulse;
-          dot.position.y = Math.sin(angle) * dot.userData.radius * pulse;
-          dot.position.z = dot.userData.z + Math.sin(t + index * 0.2) * 0.18;
-          dot.material.opacity = 0.48 + Math.abs(Math.sin(t * 1.7 + index)) * 0.45;
+        const activePositions = particleGeometry.attributes.position;
+        seeds.forEach((seed, index) => {
+          const offset = Math.sin(t * seed.speed + index) * 0.12;
+          activePositions.setXYZ(index, seed.x + offset * 0.45, seed.y + offset, seed.z);
         });
+        activePositions.needsUpdate = true;
 
-        lines.forEach((line) => {
-          const dot = line.userData.dot;
-          const positions = line.geometry.attributes.position;
-          positions.setXYZ(0, dot.position.x, dot.position.y, dot.position.z);
-          positions.setXYZ(1, dot.position.x * 0.55, dot.position.y * 0.55, dot.position.z * 0.25);
-          positions.needsUpdate = true;
-        });
-
-        core.scale.setScalar(1 + Math.sin(t * 2.4) * 0.035);
         renderer.render(scene, camera);
         requestAnimationFrame(animate);
       };
@@ -578,9 +751,9 @@
         "VERSION:3.0",
         "N:Cardenas;Carlos;;;",
         "FN:Carlos Cardenas",
-        "TITLE:Ingeniero Ambiental, MSc Recursos Hidricos, MSc Big Data e IA",
+        "TITLE:Python | Analista de Datos | Ingenieria Ambiental | Hidrologia | GIS | Observacion de la Tierra | Cambio Climatico",
         "EMAIL;TYPE=INTERNET:ccardenasf93@gmail.com",
-        "TEL;TYPE=CELL:+93998233971",
+        "TEL;TYPE=CELL:+593998233971",
         "END:VCARD",
       ].join("\n");
 
